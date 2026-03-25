@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "agents": {
+    "prometheus": {
+      "model": "kimi-k2.5-free"
+    },
+    "explore": {
+      "model": "minimax-m2.5-free"
+    },
+    "librarian": {
+      "model": "minimax-m2.5-free"
+    },
+    "oracle": {
+      "model": "big-pickle",
+      "variant": "high"
+    },
+    "metis": {
+      "model": "kimi-k2.5-free"
+    },
+    "momus": {
+      "model": "minimax-m2.5-free"
+    },
+    "sisyphus": {
+      "model": "minimax-m2.5-free"
+    },
+    "hephaestus": {
+      "model": "minimax-m2.5-free"
+    }
+  }
+}

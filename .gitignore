@@ -35,3 +35,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# 建议补充到根目录 .gitignore
+.env
+.env.*
+data/
+*.log
+tools/vendor/
