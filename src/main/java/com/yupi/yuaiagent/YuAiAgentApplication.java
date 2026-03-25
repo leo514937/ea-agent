@@ -1,13 +1,20 @@
 package com.yupi.yuaiagent;
 
+import com.yupi.yuaiagent.ontology.config.Neo4jProperties;
+import com.yupi.yuaiagent.ontology.config.OntologyProperties;
+import com.yupi.yuaiagent.ontology.config.OpenAiProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
+/**
+ * Application entry point.
+ */
 @SpringBootApplication(exclude = {
-        // 为了便于大家开发调试和部署，取消数据库自动配置，需要使用 PgVector 时把 DataSourceAutoConfiguration.class 删除
         DataSourceAutoConfiguration.class
 })
+@EnableConfigurationProperties({OntologyProperties.class, OpenAiProperties.class, Neo4jProperties.class})
 public class YuAiAgentApplication {
 
     public static void main(String[] args) {

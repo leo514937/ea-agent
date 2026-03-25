@@ -1,45 +1,36 @@
-spring:
+﻿spring:
   application:
-    name: yu-ai-agent
+    name: ontology-workspace
   profiles:
     active: local
-# 临时注释掉，便于大家开发调试和部署（实际填写 PgVector 数据库信息）
-#  datasource:
-#    url: xxx
-#    username: root
-#    password: 123456
-  ai:
-    dashscope:
-      # 需要替换为你自己的 key
-      api-key: your-api-key
-      chat:
-        options:
-          model: qwen-plus
-    ollama:
-      base-url: http://localhost:11434
-      chat:
-        model: gemma3:1b
-# 临时注释掉，便于大家开发调试和部署（实际需要启动 MCP 服务）
-#    mcp:
-#      client:
-#        sse:
-#          connections:
-#            server1:
-#              url: http://localhost:8127
-#        stdio:
-#          servers-configuration: classpath:mcp-servers.json
-# 临时注释掉，便于大家开发调试和部署（实际需要启动 PgVector 数据库）
-#    vectorstore:
-#      pgvector:
-#        index-type: HNSW
-#        dimensions: 1536
-#        distance-type: COSINE_DISTANCE
-#        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+
 server:
   port: 8123
   servlet:
     context-path: /api
-# springdoc-openapi config
+  error:
+    include-message: always
+
+ontology:
+  extraction:
+    rag-top-k: 6
+    rag-enabled: false
+    arbitrator-enabled: true
+    storage-path: data
+    sidecar-base-url: http://localhost:8128
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+  l3l2-model: ${L3L2_MODEL:gpt-4.1-mini}
+  l1l0-model: ${L1L0_MODEL:gpt-4.1-mini}
+  embedding-model: ${EMBEDDING_MODEL:text-embedding-3-small}
+
+neo4j:
+  uri: ${NEO4J_URI:bolt://localhost:7687}
+  username: ${NEO4J_USERNAME:neo4j}
+  password: ${NEO4J_PASSWORD:12345678}
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
@@ -50,17 +41,9 @@ springdoc:
   group-configs:
     - group: 'default'
       paths-to-match: '/**'
-      packages-to-scan: com.yupi.yuaiagent.controller
-# knife4j config
+      packages-to-scan: com.yupi.yuaiagent.ontology.controller
+
 knife4j:
   enable: true
   setting:
     language: zh_cn
-# searchAPI
-search-api:
-  # 需要替换为你自己的 key
-  api-key: 你的 API Key
-# 修改日志级别，查看 Spring AI 更多调用细节
-logging:
-  level:
-    org.springframework.ai: DEBUG
